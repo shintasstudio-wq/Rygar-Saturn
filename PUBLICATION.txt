@@ -1,0 +1,1 @@
+Rygar Saturn 1.2-prueba3 source-only builder. ROMs and generated game images are not distributed.
