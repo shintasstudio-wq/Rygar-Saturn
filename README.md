@@ -6,7 +6,7 @@ logic, VDP1/VDP2 graphics, CD-Audio music and SCSP effects.
 
 [Instrucciones en castellano](README.es.md)
 
-This builder targets **1.2-prueba3**. It preserves the console title/options,
+This builder targets **RC1**. It preserves the console title/options,
 English/Spanish text, pause, original demo, optional three bezels, and internal
 Saturn memory settings. Start continues at the game-over countdown without
 pausing; a fresh Start can pause after play resumes.

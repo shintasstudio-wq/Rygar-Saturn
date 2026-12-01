@@ -1,6 +1,9 @@
 # Builder validation
 
-Target: Rygar Saturn **1.2-prueba3**. Date: **2026-12-01**.
+Target: Rygar Saturn **RC1**. Date: **2026-12-01**.
+
+RC1 changes the release designation only; the validated game code and media
+are unchanged.
 
 ## Clean construction
 

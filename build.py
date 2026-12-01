@@ -123,7 +123,7 @@ def main():
         origin, dest = ROOT / 'saturn' / name, output / name
         if origin.resolve() != dest:
             shutil.copyfile(origin, dest)
-    report = dict(version='1.2-prueba3', rom_set='rygar', mame=version,
+    report = dict(version='RC1', rom_set='rygar', mame=version,
                   files={n: digest(output / n) for n in ['rygar_console.cue', *names]})
     (output / 'BUILD.json').write_text(json.dumps(report, indent=2) + '\n')
     archive = output / 'Rygar-Saturn-Fenrir.zip'

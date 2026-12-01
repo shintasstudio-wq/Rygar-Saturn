@@ -1,6 +1,6 @@
 # Rygar-Saturn — constructor del port
 
-Este programa construye la versión **1.2-prueba3** de Rygar para Saturn usando
+Este programa construye la versión **RC1** de Rygar para Saturn usando
 las ROM originales que aporte el usuario. Genera **CUE + 17 BIN para Fenrir**,
 con lógica nativa SH-2, gráficos VDP1/VDP2, música CD-Audio y efectos SCSP.
 
