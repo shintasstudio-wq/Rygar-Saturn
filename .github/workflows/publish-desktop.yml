@@ -1,0 +1,30 @@
+name: Publish desktop packages
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified draft release
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: desktop-release-RC1
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and upload artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          args=()
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python3 tools/publish_desktop_release.py --manifest desktop/release-assets.json "${args[@]}"

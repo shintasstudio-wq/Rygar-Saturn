@@ -4,6 +4,16 @@ Este programa construye la versión **RC1** de Rygar para Saturn usando
 las ROM originales que aporte el usuario. Genera **CUE + 17 BIN para Fenrir**,
 con lógica nativa SH-2, gráficos VDP1/VDP2, música CD-Audio y efectos SCSP.
 
+## Aplicaciones para Windows y Linux
+
+Descarga el paquete completo para tu sistema desde [Releases](https://github.com/shintasstudio-wq/Rygar-Saturn/releases).
+Incluye todas las herramientas: solo necesitas tu ROM. No tienes que instalar
+Python, MAME ni el SDK por separado.
+
+[Uso del EXE y del AppImage](desktop/README.md).
+
+Las instrucciones siguientes son para **construir desde el código fuente**.
+
 ## Requisitos
 
 - Linux, Python 3.11 o posterior, Bash, Make, ripgrep, FFmpeg y xorrisofs.

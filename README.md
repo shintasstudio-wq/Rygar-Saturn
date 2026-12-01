@@ -11,6 +11,18 @@ English/Spanish text, pause, original demo, optional three bezels, and internal
 Saturn memory settings. Start continues at the game-over countdown without
 pausing; a fresh Start can pause after play resumes.
 
+## Self-contained desktop applications
+
+Get the complete Windows EXE or Linux AppImage from [Releases](https://github.com/shintasstudio-wq/Rygar-Saturn/releases).
+All build tools are included. Supply only your own **Rygar (US set 1)** ZIP;
+no separate Python, MAME, SDK, WSL or FUSE installation is required.
+The application opens a local browser interface and works offline.
+
+See [desktop instructions](desktop/README.md). Recommended: x86-64 CPU,
+8 GB RAM and 4 GB free disk space. Software-only construction can take a while.
+
+The requirements below apply to **building from source**, not to the desktop downloads.
+
 ## What you need
 
 - Your own `rygar.zip`: **Rygar (US set 1)**, MAME short name `rygar`.
@@ -29,7 +41,7 @@ pausing; a fresh Start can pause after play resumes.
   The SDK/toolchain must be installed separately; this repository does not
   install system packages or download executable tools.
 
-No ROMs, BIOS files, generated game code, captured music/effects, or ready-made
+No ROMs, Saturn BIOS files, generated game code, captured music/effects, or ready-made
 game discs are included. Building a disc does not require a Saturn BIOS.
 
 ## Build
@@ -73,7 +85,7 @@ python build.py /path/to/rygar.zip --prepare-only
 python build.py /path/to/rygar.zip --jobs 2 --output /path/to/disc
 ```
 
-`--check` does not read/copy a ROM or create generated files. `--prepare-only`
+`--check` does not read/copy a ROM or retain build artifacts. `--prepare-only`
 regenerates and verifies resources without needing the SH-2 SDK.
 
 ## On Saturn

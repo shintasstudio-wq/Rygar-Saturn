@@ -24,6 +24,12 @@ def main():
     with zipfile.ZipFile(args.zip) as archive:
         for rom in machine.findall('rom'):
             name = rom.attrib['name']
+            try:
+                info = archive.getinfo(name)
+            except KeyError:
+                raise SystemExit(f'Missing required ROM: {name}') from None
+            if info.file_size != int(rom.attrib['size']):
+                raise SystemExit(f'ROM validation failed: {name} (size)')
             data = archive.read(name)
             crc = f'{zlib.crc32(data):08x}'
             sha1 = hashlib.sha1(data).hexdigest()

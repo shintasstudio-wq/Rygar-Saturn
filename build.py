@@ -52,8 +52,15 @@ def main():
     print(f'MAME: {version}', flush=True)
     if not version.startswith('0.285 '):
         ap.error('This recipe is validated with MAME 0.285. Select it with --mame.')
+    if not args.prepare_only:
+        # Exercise compiler, assembler and linker together before asking the
+        # user to wait for audio rendering. Keep the probe entirely temporary.
+        with tempfile.TemporaryDirectory(prefix='rygar-sdk-probe-') as td:
+            probe=subprocess.run([str(sdk/'bin/sh-elf-gcc'),'-fno-lto','-m2','-mb','-nostdlib','-x','c','-','-o',str(Path(td)/'probe.elf')],input='int main(void){return 0;}\n',text=True,capture_output=True)
+            if probe.returncode:
+                raise SystemExit('The bundled SH-2 toolchain is incomplete or cannot run:\n'+probe.stderr)
     if args.check:
-        print('Dependencies OK. No ROM copied or generated files created.')
+        print('Dependencies and SH-2 tools OK. No ROM copied or build artifacts retained.')
         return
     # The original ROM remains private and is never part of the repository.
     source = args.rom.resolve()
@@ -85,7 +92,9 @@ def main():
             print(f"Reusing verified local audio: {batch['folder']}", flush=True)
             continue
         print(f"Rendering audio from ROM: {batch['folder']}...", flush=True)
-        run(PYTHON, 'tools/capture_audio_commands.py', '--commands', *batch['commands'], '--seconds', batch['seconds'], '--jobs', args.jobs, '--out', folder, '--wav', env=env)
+        durations = folder / 'capture-durations.json'
+        durations.write_text(json.dumps(batch.get('seconds_by_command', {})))
+        run(PYTHON, 'tools/capture_audio_commands.py', '--commands', *batch['commands'], '--seconds', batch['seconds'], '--durations', durations, '--jobs', args.jobs, '--out', folder, '--wav', env=env)
         files = {f'command{c}.{ext}': digest(folder / f'command{c}.{ext}') for c in batch['commands'] for ext in ('wav', 'events')}
         stamp.write_text(json.dumps(dict(inputs=signature, files=files), indent=2) + '\n')
     run(PYTHON, 'tools/prepare_music.py')

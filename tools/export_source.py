@@ -12,13 +12,14 @@ GENERATED_HEADERS = {'effects_table.h', 'music_tracks.h', 'pause_art.h'}
 
 def public_files():
     paths = [ROOT / n for n in ('README.md', 'README.es.md', 'VALIDATION.md', 'ROMS.md', '.gitignore', '.gitattributes', 'requirements.txt', 'build.py', 'build.sh')]
-    for folder, suffixes in [('engine', {'.c', '.h'}), ('saturn', {'.c', '.h', '.ld', '.specs'}), ('recomp', {'.py'}), ('tools', {'.py', '.sh', '.lua'}), ('tests', {'.py'})]:
+    for folder, suffixes in [('engine', {'.c', '.h'}), ('saturn', {'.c', '.h', '.ld', '.specs'}), ('recomp', {'.py'}), ('tools', {'.py', '.sh', '.lua'}), ('tests', {'.py'}), ('desktop', {'.py', '.c', '.html', '.md', '.patch'})]:
         paths += [p for p in (ROOT / folder).iterdir() if p.is_file() and p.suffix in suffixes and p.name not in GENERATED_HEADERS]
     paths += [ROOT / 'saturn/Makefile', ROOT / 'reference/rygar.xml']
     paths += list((ROOT / 'reference').glob('*.json'))
     paths += list((ROOT / 'reference/logic').glob('*.json'))
     paths += [ROOT / f'assets/bezel/source_{n}.png' for n in 'abc']
     paths += [ROOT / 'assets/loading/rygar_loading_source.png', ROOT / 'previews/console_pause_v1/pause_banner_160x48.png']
+    paths += list((ROOT / '.github/workflows').glob('*.yml'))
     paths = sorted(set(paths))
     for p in paths:
         if not p.is_file() or p.is_symlink():
