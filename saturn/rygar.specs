@@ -1,0 +1,2 @@
+*link:
+-T resources.ld -T ldscripts/yaul.x

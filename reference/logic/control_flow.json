@@ -1,0 +1,116 @@
+{
+  "program_sha256": "612572f391cd38ee6516d9b6bfd6e0fa3ad25122ad1f5ebb0215b233b305b71a",
+  "tables": [
+    {
+      "sites": [
+        "0x0123"
+      ],
+      "address": "0x025a",
+      "entries": 2,
+      "evidence": "Two main-state targets; code begins at 025E immediately after the table."
+    },
+    {
+      "sites": [
+        "0x08c4"
+      ],
+      "address": "0x09bf",
+      "entries": 12,
+      "evidence": "Pickup handlers; table ends at first handler 09D7."
+    },
+    {
+      "sites": [
+        "0x43d9"
+      ],
+      "address": "0x43be",
+      "entries": 10,
+      "evidence": "Object types 6..15; table ends at dispatch code 43D2."
+    },
+    {
+      "sites": [
+        "0x4506"
+      ],
+      "address": "0x4859",
+      "entries": 13,
+      "evidence": "Terrain/pickup handlers; bounded handler-pointer run before object data at 4873."
+    },
+    {
+      "sites": [
+        "0x1a8e"
+      ],
+      "address": "0x1ac0",
+      "entries": 7,
+      "evidence": "Animation stream control handlers; instruction code starts at 1ACE after these seven words."
+    },
+    {
+      "sites": [
+        "0x1f7e"
+      ],
+      "address": "0x1fa9",
+      "entries": 2,
+      "evidence": "Stream control handlers; first handler starts at 1FAD after two words."
+    },
+    {
+      "sites": [
+        "0x6aad",
+        "0x6cd4",
+        "0x6dff",
+        "0x6e73"
+      ],
+      "address": "0xab00",
+      "entries": 40,
+      "evidence": "40 actor-handler pointers. The adjacent table at AB50 contains 27 round spawn-data pointers (loaded at 6B9A), not machine code."
+    },
+    {
+      "sites": [
+        "0x8f71"
+      ],
+      "address": "0x9e78",
+      "entries": 1,
+      "evidence": "A is the immediate constant 19 before indexing the table at 9E52."
+    }
+  ],
+  "register_targets": [
+    {
+      "site": "0x8cdd",
+      "targets": [
+        "0xa4e3",
+        "0x8553"
+      ],
+      "evidence": "HL assigned at 8C94 or 8CA2, then preserved through PUSH/POP around 8D14."
+    },
+    {
+      "site": "0x780a",
+      "targets": [
+        "0x780b",
+        "0x781d",
+        "0x7832",
+        "0x783b",
+        "0x7868"
+      ],
+      "evidence": "Initial callback at 789A+11 is 780B. The yield helper 788F stores its popped return address in IX+11/12; calls at 781A, 782F, 7838 and 7865 supply these continuations."
+    }
+  ],
+  "banked_calls": [
+    {
+      "source": "0x9f9a",
+      "target": "0xf000",
+      "bank": 9,
+      "select_pc": "0x9f92",
+      "select_bytes": "3e48327fc93208f8"
+    },
+    {
+      "source": "0x9fba",
+      "target": "0xf1a7",
+      "bank": 9,
+      "select_pc": "0x9fb2",
+      "select_bytes": "3e48327fc93208f8"
+    },
+    {
+      "source": "0xa4d3",
+      "target": "0xf383",
+      "bank": 9,
+      "select_pc": "0xa4cb",
+      "select_bytes": "3e48327fc93208f8"
+    }
+  ]
+}
